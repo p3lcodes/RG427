@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { User, Bell, Shield, Palette, LogOut } from 'lucide-react';
+import candidatePortrait from '@/assets/candidate-portrait.png';
 
 export default function SettingsPage() {
   const { user, logout } = useAuth();
@@ -21,6 +22,8 @@ export default function SettingsPage() {
     return names[role] || role;
   };
 
+  const isCandidate = user?.role === 'candidate';
+
   return (
     <AppLayout>
       <div className="max-w-2xl space-y-6 animate-fade-in">
@@ -32,11 +35,19 @@ export default function SettingsPage() {
           </div>
           
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">
-                {user?.name.split(' ').map(n => n[0]).join('')}
-              </span>
-            </div>
+            {isCandidate ? (
+              <img 
+                src={candidatePortrait} 
+                alt={user?.name}
+                className="w-16 h-16 rounded-full object-cover border-2 border-primary/20"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-xl">
+                  {user?.name.split(' ').map(n => n[0]).join('')}
+                </span>
+              </div>
+            )}
             <div>
               <h3 className="text-lg font-medium text-foreground">{user?.name}</h3>
               <p className="text-muted-foreground">{user?.email}</p>

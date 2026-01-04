@@ -10,10 +10,13 @@ import {
   Car, 
   Settings,
   LogOut,
-  X
+  X,
+  User,
+  Image
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import campaignLogo from '@/assets/campaign-logo.png';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -27,6 +30,8 @@ const navigation = [
   { name: 'Ward Engagement', href: '/wards', icon: MapPin, roles: ['candidate', 'secretary', 'field_officer', 'admin'] },
   { name: 'Notes', href: '/notes', icon: FileText, roles: ['candidate', 'secretary', 'field_officer'] },
   { name: 'Travel', href: '/travel', icon: Car, roles: ['candidate', 'secretary', 'admin'] },
+  { name: 'Media Library', href: '/media', icon: Image, roles: ['candidate', 'secretary', 'field_officer'] },
+  { name: 'About', href: '/about', icon: User, roles: ['candidate', 'secretary', 'field_officer', 'volunteer', 'admin'] },
   { name: 'Settings', href: '/settings', icon: Settings, roles: ['candidate', 'secretary', 'field_officer', 'volunteer', 'admin'] },
 ];
 
@@ -58,9 +63,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* Header */}
         <div className="flex items-center justify-between h-16 px-4 border-b border-sidebar-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-sidebar-primary flex items-center justify-center">
-              <span className="text-sidebar-primary-foreground font-bold text-lg">DR</span>
-            </div>
+            <img 
+              src={campaignLogo} 
+              alt="Campaign Logo" 
+              className="w-10 h-10 object-contain"
+            />
             <div>
               <h1 className="text-sidebar-foreground font-semibold text-sm">Dido Raso</h1>
               <p className="text-sidebar-foreground/60 text-xs">Campaign Ops</p>
