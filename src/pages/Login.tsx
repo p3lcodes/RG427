@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { UserRole } from '@/types';
 import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
+import campaignLogo from '@/assets/campaign-logo.png';
 
 const roles: { value: UserRole; label: string; description: string }[] = [
   { value: 'candidate', label: 'Candidate', description: 'Full access to all features' },
@@ -36,12 +37,17 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: `url(${campaignLogo})`, backgroundSize: '200px', backgroundRepeat: 'repeat' }} />
+      
       {/* Logo section */}
-      <div className="mb-8 text-center animate-fade-in">
-        <div className="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4 shadow-lg">
-          <span className="text-primary-foreground font-bold text-2xl">DR</span>
-        </div>
+      <div className="mb-8 text-center animate-fade-in relative z-10">
+        <img 
+          src={campaignLogo} 
+          alt="Dido Raso 2027" 
+          className="w-24 h-24 mx-auto mb-4"
+        />
         <h1 className="text-2xl font-bold text-foreground">Dido Raso</h1>
         <p className="text-muted-foreground text-sm mt-1">Campaign Operations</p>
       </div>

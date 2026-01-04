@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Menu, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import campaignLogo from '@/assets/campaign-logo.png';
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -16,6 +17,8 @@ const pageTitles: Record<string, string> = {
   '/notes': 'Quick Notes',
   '/travel': 'Travel & Logistics',
   '/settings': 'Settings',
+  '/about': 'About Candidate',
+  '/media': 'Media Library',
 };
 
 export function Header({ onMenuClick }: HeaderProps) {

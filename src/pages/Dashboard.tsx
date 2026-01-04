@@ -10,6 +10,7 @@ import { mockEvents, mockTasks, mockWards, statsData } from '@/data/mockData';
 import { useAuth } from '@/contexts/AuthContext';
 import { MapPin, Calendar, Users, CheckSquare, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import candidatePortrait from '@/assets/candidate-portrait.png';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -26,9 +27,34 @@ export default function Dashboard() {
   const isSecretary = user?.role === 'secretary';
   const isFieldOfficer = user?.role === 'field_officer';
 
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
+  };
+
   return (
     <AppLayout>
       <div className="space-y-6 animate-fade-in">
+        {/* Candidate Welcome Section */}
+        {isCandidate && (
+          <section className="bg-card rounded-xl border border-border p-5 shadow-card">
+            <div className="flex items-center gap-5">
+              <img 
+                src={candidatePortrait} 
+                alt="Dido Raso" 
+                className="w-20 h-20 rounded-xl object-cover border-2 border-primary/20"
+              />
+              <div>
+                <p className="text-muted-foreground text-sm">{getGreeting()}</p>
+                <h2 className="text-xl font-semibold text-foreground">Hon. Dido Ali Raso</h2>
+                <p className="text-muted-foreground text-sm mt-1">Member of Parliament, Saku Constituency</p>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Stats */}
         {(isCandidate || isSecretary) && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
