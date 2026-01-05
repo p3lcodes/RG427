@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Menu, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-import campaignLogo from '@/assets/campaign-logo.png';
+import { Breadcrumb } from './Breadcrumb';
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -34,19 +34,19 @@ export function Header({ onMenuClick }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-background border-b border-border">
+    <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-xl border-b border-border/50">
       <div className="flex items-center justify-between h-16 px-4 md:px-6 lg:px-8">
         <div className="flex items-center gap-4">
           <Button 
             variant="ghost" 
             size="icon" 
-            className="lg:hidden"
+            className="lg:hidden press-effect"
             onClick={onMenuClick}
           >
             <Menu className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-lg font-semibold text-foreground">{title}</h1>
+            <h1 className="text-lg font-bold text-foreground">{title}</h1>
             {location.pathname === '/dashboard' && user && (
               <p className="text-sm text-muted-foreground hidden sm:block">
                 {getGreeting()}, {user.name.split(' ')[0]}
@@ -56,12 +56,19 @@ export function Header({ onMenuClick }: HeaderProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="relative">
-            <Bell className="h-5 w-5" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
+          <Button variant="ghost" size="icon" className="relative press-effect group">
+            <Bell className="h-5 w-5 group-hover:animate-bounce-soft" />
+            <span className="absolute top-2 right-2 w-2 h-2 bg-status-low rounded-full animate-pulse-soft" />
           </Button>
         </div>
       </div>
+      
+      {/* Breadcrumb for non-dashboard pages */}
+      {location.pathname !== '/dashboard' && (
+        <div className="px-4 md:px-6 lg:px-8 pb-3">
+          <Breadcrumb />
+        </div>
+      )}
     </header>
   );
 }

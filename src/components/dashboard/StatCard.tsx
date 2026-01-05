@@ -1,6 +1,7 @@
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAnimatedCounter, formatAnimatedNumber } from '@/hooks/useAnimatedCounter';
 
 interface StatCardProps {
   title: string;
@@ -12,31 +13,54 @@ interface StatCardProps {
     isPositive: boolean;
   };
   className?: string;
+  delay?: number;
 }
 
-export function StatCard({ title, value, subtitle, icon: Icon, trend, className }: StatCardProps) {
+export function StatCard({ title, value, subtitle, icon: Icon, trend, className, delay = 0 }: StatCardProps) {
+  // Parse numeric value for animation
+  const numericValue = typeof value === 'number' 
+    ? value 
+    : parseInt(value.toString().replace(/[^0-9]/g, '')) || 0;
+  
+  const animatedValue = useAnimatedCounter(numericValue, { duration: 1200, delay: delay * 100 });
+  
+  // Format the display value
+  const displayValue = typeof value === 'string' && value.includes('/') 
+    ? value.replace(/^\d+/, formatAnimatedNumber(animatedValue))
+    : formatAnimatedNumber(animatedValue);
+
   return (
-    <div className={cn(
-      "bg-card rounded-lg border border-border p-4 shadow-card hover:shadow-card-hover transition-shadow",
-      className
-    )}>
+    <div 
+      className={cn(
+        "glass-card rounded-2xl p-4 hover-lift transition-all duration-300 group",
+        className
+      )}
+      style={{ animationDelay: `${delay * 100}ms` }}
+    >
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
-          <p className="text-2xl font-semibold text-foreground mt-1">{value}</p>
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{title}</p>
+          <p className="text-2xl font-bold text-foreground mt-1.5 animate-count-up font-display">
+            {displayValue}
+          </p>
           {subtitle && (
-            <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>
+            <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>
           )}
           {trend && (
-            <p className={cn(
-              "text-sm mt-1 font-medium",
-              trend.isPositive ? "text-status-high" : "text-destructive"
+            <div className={cn(
+              "inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full text-xs font-medium",
+              trend.isPositive 
+                ? "bg-status-high/10 text-status-high" 
+                : "bg-status-low/10 text-status-low"
             )}>
-              {trend.isPositive ? '+' : ''}{trend.value}% from last week
-            </p>
+              <span className={trend.isPositive ? "text-status-high" : "text-status-low"}>
+                {trend.isPositive ? '↑' : '↓'}
+              </span>
+              {trend.value}%
+            </div>
           )}
         </div>
-        <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
           <Icon className="h-5 w-5 text-primary" />
         </div>
       </div>

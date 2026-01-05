@@ -6,9 +6,10 @@ import { EventCard } from '@/components/dashboard/EventCard';
 import { TaskCard } from '@/components/dashboard/TaskCard';
 import { QuickActions } from '@/components/dashboard/QuickActions';
 import { WardHeatmap } from '@/components/wards/WardHeatmap';
+import { WardEngagementChart } from '@/components/dashboard/WardEngagementChart';
 import { mockEvents, mockTasks, mockWards, statsData } from '@/data/mockData';
 import { useAuth } from '@/contexts/AuthContext';
-import { MapPin, Calendar, Users, CheckSquare, ArrowRight } from 'lucide-react';
+import { MapPin, Calendar, Users, CheckSquare, ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import candidatePortrait from '@/assets/candidate-portrait.png';
 
@@ -36,19 +37,24 @@ export default function Dashboard() {
 
   return (
     <AppLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         {/* Candidate Welcome Section */}
         {isCandidate && (
-          <section className="bg-card rounded-xl border border-border p-5 shadow-card">
+          <section className="glass-card rounded-2xl p-5 animate-fade-in">
             <div className="flex items-center gap-5">
-              <img 
-                src={candidatePortrait} 
-                alt="Dido Raso" 
-                className="w-20 h-20 rounded-xl object-cover border-2 border-primary/20"
-              />
+              <div className="relative">
+                <img 
+                  src={candidatePortrait} 
+                  alt="Dido Raso" 
+                  className="w-20 h-20 rounded-2xl object-cover border-2 border-primary/20 shadow-lg"
+                />
+                <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-status-high flex items-center justify-center">
+                  <Sparkles className="w-3.5 h-3.5 text-white" />
+                </div>
+              </div>
               <div>
                 <p className="text-muted-foreground text-sm">{getGreeting()}</p>
-                <h2 className="text-xl font-semibold text-foreground">Hon. Dido Ali Raso</h2>
+                <h2 className="text-xl font-bold text-foreground">Hon. Dido Ali Raso</h2>
                 <p className="text-muted-foreground text-sm mt-1">Member of Parliament, Saku Constituency</p>
               </div>
             </div>
@@ -64,77 +70,98 @@ export default function Dashboard() {
               subtitle="67% coverage"
               icon={MapPin}
               trend={{ value: 8, isPositive: true }}
+              delay={0}
             />
             <StatCard
               title="Total Events"
               value={statsData.totalEvents}
               subtitle="This month"
               icon={Calendar}
+              delay={1}
             />
             <StatCard
               title="Est. Attendance"
-              value={statsData.totalAttendance.toLocaleString()}
+              value={statsData.totalAttendance}
               subtitle="All events"
               icon={Users}
               trend={{ value: 12, isPositive: true }}
+              delay={2}
             />
             <StatCard
               title="Tasks"
               value={`${statsData.completedTasks}/${statsData.completedTasks + statsData.pendingTasks}`}
               subtitle="Completed"
               icon={CheckSquare}
+              delay={3}
             />
           </div>
         )}
 
         {/* Quick Actions */}
         {(isCandidate || isSecretary || isFieldOfficer) && (
-          <section>
-            <h2 className="text-base font-semibold text-foreground mb-3">Quick Actions</h2>
+          <section className="animate-slide-up" style={{ animationDelay: '100ms' }}>
+            <h2 className="section-title mb-3">Quick Actions</h2>
             <QuickActions />
+          </section>
+        )}
+
+        {/* Chart Section */}
+        {(isCandidate || isSecretary) && (
+          <section className="animate-slide-up" style={{ animationDelay: '150ms' }}>
+            <WardEngagementChart wards={mockWards} />
           </section>
         )}
 
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Today's Events */}
-          <section>
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-base font-semibold text-foreground">Today's Schedule</h2>
-              <Button variant="ghost" size="sm" onClick={() => navigate('/calendar')}>
+          <section className="animate-slide-up" style={{ animationDelay: '200ms' }}>
+            <div className="section-header">
+              <h2 className="section-title">Today's Schedule</h2>
+              <Button variant="ghost" size="sm" onClick={() => navigate('/calendar')} className="press-effect">
                 View all <ArrowRight className="ml-1 h-4 w-4" />
               </Button>
             </div>
             <div className="space-y-3">
               {todaysEvents.length > 0 ? (
-                todaysEvents.map(event => (
-                  <EventCard key={event.id} event={event} />
+                todaysEvents.map((event, index) => (
+                  <div key={event.id} style={{ animationDelay: `${index * 50}ms` }} className="animate-fade-in">
+                    <EventCard event={event} />
+                  </div>
                 ))
               ) : (
-                <div className="bg-card rounded-lg border border-border p-6 text-center">
-                  <Calendar className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                  <p className="text-muted-foreground">No events scheduled for today</p>
+                <div className="glass-card rounded-2xl p-8 text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-3">
+                    <Calendar className="h-7 w-7 text-muted-foreground" />
+                  </div>
+                  <p className="text-muted-foreground font-medium">No events scheduled for today</p>
+                  <p className="text-sm text-muted-foreground/70 mt-1">Tap "Add Event" to schedule one</p>
                 </div>
               )}
             </div>
           </section>
 
           {/* Pending Tasks */}
-          <section>
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-base font-semibold text-foreground">Pending Tasks</h2>
-              <Button variant="ghost" size="sm" onClick={() => navigate('/tasks')}>
+          <section className="animate-slide-up" style={{ animationDelay: '250ms' }}>
+            <div className="section-header">
+              <h2 className="section-title">Pending Tasks</h2>
+              <Button variant="ghost" size="sm" onClick={() => navigate('/tasks')} className="press-effect">
                 View all <ArrowRight className="ml-1 h-4 w-4" />
               </Button>
             </div>
             <div className="space-y-3">
               {pendingTasks.length > 0 ? (
-                pendingTasks.map(task => (
-                  <TaskCard key={task.id} task={task} />
+                pendingTasks.map((task, index) => (
+                  <div key={task.id} style={{ animationDelay: `${index * 50}ms` }} className="animate-fade-in">
+                    <TaskCard task={task} />
+                  </div>
                 ))
               ) : (
-                <div className="bg-card rounded-lg border border-border p-6 text-center">
-                  <CheckSquare className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                  <p className="text-muted-foreground">All tasks completed!</p>
+                <div className="glass-card rounded-2xl p-8 text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-status-high/10 flex items-center justify-center mx-auto mb-3">
+                    <CheckSquare className="h-7 w-7 text-status-high" />
+                  </div>
+                  <p className="text-foreground font-medium">All tasks completed!</p>
+                  <p className="text-sm text-muted-foreground mt-1">Great work keeping up with your tasks</p>
                 </div>
               )}
             </div>
@@ -143,7 +170,7 @@ export default function Dashboard() {
 
         {/* Ward Heatmap */}
         {(isCandidate || isSecretary || isFieldOfficer) && (
-          <section>
+          <section className="animate-slide-up" style={{ animationDelay: '300ms' }}>
             <WardHeatmap 
               wards={mockWards} 
               onWardClick={(ward) => navigate('/wards', { state: { selectedWard: ward.id } })}
