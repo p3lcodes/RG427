@@ -1,15 +1,31 @@
 import React from 'react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useAuth } from '@/contexts/AuthContext';
+import { useNotificationSettings } from '@/contexts/NotificationContext';
+import { useNotifications } from '@/hooks/useNotifications';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { User, Bell, Shield, Palette, LogOut } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { User, Bell, Shield, Palette, LogOut, AlertCircle } from 'lucide-react';
 import candidatePortrait from '@/assets/candidate-portrait.png';
 
 export default function SettingsPage() {
   const { user, logout } = useAuth();
+  const { notificationsEnabled, setNotificationsEnabled, reminderMinutes, setReminderMinutes } = useNotificationSettings();
+  const { isSupported, requestPermission, permission } = useNotifications();
+
+  const handleNotificationToggle = async (enabled: boolean) => {
+    if (enabled) {
+      const granted = await requestPermission();
+      if (granted) {
+        setNotificationsEnabled(true);
+      }
+    } else {
+      setNotificationsEnabled(false);
+    }
+  };
 
   const getRoleName = (role: string) => {
     const names: Record<string, string> = {
@@ -65,22 +81,59 @@ export default function SettingsPage() {
             <h2 className="font-semibold text-foreground">Notifications</h2>
           </div>
           
+          {!isSupported && (
+            <div className="flex items-center gap-2 p-3 mb-4 bg-destructive/10 text-destructive rounded-lg text-sm">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>Push notifications are not supported in this browser.</span>
+            </div>
+          )}
+
+          {permission === 'denied' && (
+            <div className="flex items-center gap-2 p-3 mb-4 bg-destructive/10 text-destructive rounded-lg text-sm">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>Notifications are blocked. Please enable them in your browser settings.</span>
+            </div>
+          )}
+          
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <Label className="font-medium">Event reminders</Label>
-                <p className="text-sm text-muted-foreground">Get notified before scheduled events</p>
+                <Label className="font-medium">Push notifications</Label>
+                <p className="text-sm text-muted-foreground">Enable event reminders and task alerts</p>
               </div>
-              <Switch defaultChecked />
+              <Switch 
+                checked={notificationsEnabled} 
+                onCheckedChange={handleNotificationToggle}
+                disabled={!isSupported || permission === 'denied'}
+              />
             </div>
-            <Separator />
-            <div className="flex items-center justify-between">
-              <div>
-                <Label className="font-medium">Task deadlines</Label>
-                <p className="text-sm text-muted-foreground">Receive alerts for upcoming task deadlines</p>
-              </div>
-              <Switch defaultChecked />
-            </div>
+            
+            {notificationsEnabled && (
+              <>
+                <Separator />
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="font-medium">Reminder timing</Label>
+                    <p className="text-sm text-muted-foreground">How early to remind before events</p>
+                  </div>
+                  <Select 
+                    value={reminderMinutes.toString()} 
+                    onValueChange={(val) => setReminderMinutes(parseInt(val))}
+                  >
+                    <SelectTrigger className="w-32">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="15">15 minutes</SelectItem>
+                      <SelectItem value="30">30 minutes</SelectItem>
+                      <SelectItem value="60">1 hour</SelectItem>
+                      <SelectItem value="120">2 hours</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </>
+            )}
+            
             <Separator />
             <div className="flex items-center justify-between">
               <div>
