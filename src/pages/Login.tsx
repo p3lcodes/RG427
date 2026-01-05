@@ -39,7 +39,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: `url(${campaignLogo})`, backgroundSize: '200px', backgroundRepeat: 'repeat' }} />
+      <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: `url(${campaignLogo})`, backgroundSize: '200px', backgroundRepeat: 'repeat' }} />
       
       {/* Logo section */}
       <div className="mb-8 text-center animate-fade-in relative z-10">
@@ -53,7 +53,7 @@ export default function Login() {
       </div>
 
       {/* Login form */}
-      <div className="w-full max-w-sm bg-card rounded-xl border border-border shadow-card p-6 animate-slide-up">
+      <div className="w-full max-w-sm bg-card rounded-xl border border-border shadow-card p-6 animate-slide-up relative z-10">
         <h2 className="text-lg font-semibold text-foreground mb-6">Sign in to continue</h2>
         
         <form onSubmit={handleSubmit} className="space-y-4">
