@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
+import { MobileNav } from './MobileNav';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -15,14 +16,6 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Mobile sidebar overlay */}
-      {sidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-foreground/20 z-40 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-      
       {/* Sidebar */}
       <Sidebar 
         isOpen={sidebarOpen} 
@@ -30,12 +23,15 @@ export function AppLayout({ children }: AppLayoutProps) {
       />
       
       {/* Main content */}
-      <div className="lg:pl-64">
+      <div className="lg:pl-80">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <main className="p-4 md:p-6 lg:p-8">
+        <main className="page-container">
           {children}
         </main>
       </div>
+
+      {/* Mobile bottom navigation */}
+      <MobileNav />
     </div>
   );
 }
