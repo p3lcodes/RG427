@@ -164,7 +164,7 @@ export default function CalendarPage() {
               <Button variant="ghost" size="icon" onClick={() => navigateMonth(-1)}>
                 <ChevronLeft className="h-5 w-5" />
               </Button>
-              <h2 className="text-lg font-semibold text-foreground">{monthName}</h2>
+              <h2 className="text-lg font-bold text-foreground leading-tight tracking-tight">{monthName}</h2>
               <Button variant="ghost" size="icon" onClick={() => navigateMonth(1)}>
                 <ChevronRight className="h-5 w-5" />
               </Button>

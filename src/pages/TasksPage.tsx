@@ -13,6 +13,12 @@ import { Plus, Filter } from 'lucide-react';
 import { Task } from '@/types';
 
 export default function TasksPage() {
+  const { user } = useAuth();
+  const isCandidate = user?.role === 'candidate';
+  const isSecretary = user?.role === 'secretary';
+  const isFieldOfficer = user?.role === 'field_officer';
+  const isAdmin = user?.role === 'admin';
+  const canWrite = isCandidate || isSecretary || isFieldOfficer || isAdmin;
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | 'pending' | 'in_progress' | 'done'>('all');
@@ -54,7 +60,7 @@ export default function TasksPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6 animate-fade-in px-2 sm:px-4 md:px-8 lg:px-16">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <Tabs value={filter} onValueChange={(v) => setFilter(v as typeof filter)} className="w-full sm:w-auto">
@@ -66,73 +72,75 @@ export default function TasksPage() {
             </TabsList>
           </Tabs>
           
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                Add Task
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
-              <DialogHeader>
-                <DialogTitle>Add New Task</DialogTitle>
-              </DialogHeader>
-              <form onSubmit={handleAddTask} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="title">Task Title</Label>
-                  <Input id="title" name="title" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="description">Description</Label>
-                  <Textarea id="description" name="description" rows={3} required />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
+          {canWrite && (
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Task
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle className="text-lg font-bold leading-tight tracking-tight">Add New Task</DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleAddTask} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="deadline">Deadline</Label>
-                    <Input id="deadline" name="deadline" type="date" required />
+                    <Label htmlFor="title" className="text-sm font-semibold leading-tight">Task Title</Label>
+                    <Input id="title" name="title" required />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="priority">Priority</Label>
-                    <Select name="priority" defaultValue="medium">
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="low">Low</SelectItem>
-                        <SelectItem value="medium">Medium</SelectItem>
-                        <SelectItem value="high">High</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <Label htmlFor="description" className="text-sm font-semibold leading-tight">Description</Label>
+                    <Textarea id="description" name="description" rows={3} required />
                   </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="ward">Ward</Label>
-                    <Input id="ward" name="ward" />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="deadline" className="text-sm font-semibold leading-tight">Deadline</Label>
+                      <Input id="deadline" name="deadline" type="date" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="priority" className="text-sm font-semibold leading-tight">Priority</Label>
+                      <Select name="priority" defaultValue="medium">
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="low">Low</SelectItem>
+                          <SelectItem value="medium">Medium</SelectItem>
+                          <SelectItem value="high">High</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="assignedTo">Assign To</Label>
-                    <Select name="assignedTo" defaultValue="3">
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="2">Sarah Wanjiku</SelectItem>
-                        <SelectItem value="3">James Ochieng</SelectItem>
-                        <SelectItem value="4">Mary Njeri</SelectItem>
-                      </SelectContent>
-                    </Select>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="ward" className="text-sm font-semibold leading-tight">Ward</Label>
+                      <Input id="ward" name="ward" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="assignedTo" className="text-sm font-semibold leading-tight">Assign To</Label>
+                      <Select name="assignedTo" defaultValue="3">
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="2">Sarah Wanjiku</SelectItem>
+                          <SelectItem value="3">James Ochieng</SelectItem>
+                          <SelectItem value="4">Mary Njeri</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
-                </div>
-                <div className="flex justify-end gap-2">
-                  <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
-                    Cancel
-                  </Button>
-                  <Button type="submit">Add Task</Button>
-                </div>
-              </form>
-            </DialogContent>
-          </Dialog>
+                  <div className="flex justify-end gap-2">
+                    <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+                      Cancel
+                    </Button>
+                    <Button type="submit">Add Task</Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
 
         {/* Task list */}
@@ -147,7 +155,7 @@ export default function TasksPage() {
             ))
           ) : (
             <div className="bg-card rounded-lg border border-border p-8 text-center">
-              <p className="text-muted-foreground">No tasks found</p>
+              <p className="text-muted-foreground leading-snug">No tasks found</p>
             </div>
           )}
         </div>

@@ -36,8 +36,8 @@ export default function AboutPage() {
                 <img src={campaignLogo} alt="" className="w-10 h-10" />
                 <Badge className="bg-secondary text-secondary-foreground">2027 Governor Aspirant</Badge>
               </div>
-              <h1 className="text-2xl font-bold text-primary-foreground">Hon. Dido Ali Raso</h1>
-              <p className="text-primary-foreground/80 flex items-center gap-2 mt-1">
+              <h1 className="text-xl font-bold text-primary-foreground leading-tight tracking-tight">Hon. Dido Ali Raso</h1>
+              <p className="text-primary-foreground/80 flex items-center gap-2 mt-1 leading-snug">
                 <MapPin className="h-4 w-4" />
                 Member of Parliament, Saku Constituency, Marsabit County
               </p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
         {/* Biography */}
         <Card className="p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2 leading-tight tracking-tight">
             <Briefcase className="h-5 w-5 text-primary" />
             Biography
           </h2>
@@ -88,8 +88,8 @@ export default function AboutPage() {
                 </div>
                 <div className="pb-4">
                   <p className="text-sm font-medium text-primary">{milestone.year}</p>
-                  <h3 className="font-semibold text-foreground">{milestone.title}</h3>
-                  <p className="text-sm text-muted-foreground">{milestone.description}</p>
+                  <h3 className="font-semibold text-foreground leading-tight">{milestone.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-snug">{milestone.description}</p>
                 </div>
               </div>
             ))}

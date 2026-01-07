@@ -25,6 +25,7 @@ import rallySaku from '@/assets/media/rally-saku-2024.jpg';
 import communityMeeting from '@/assets/media/community-meeting-marsabit.jpg';
 import eldersMeeting from '@/assets/media/elders-meeting.jpg';
 import developmentProject from '@/assets/media/development-project.jpg';
+import { albumImages } from '@/data/albumImages';
 
 interface MediaItem {
   id: string;
@@ -38,6 +39,16 @@ interface MediaItem {
 }
 
 const mediaItems: MediaItem[] = [
+  ...albumImages.map((img, idx) => ({
+    id: `album-${idx}`,
+    type: 'photo',
+    title: `Campaign Album ${idx + 1}`,
+    src: img,
+    date: '',
+    ward: '',
+    eventType: 'Album',
+    description: 'Campaign album image',
+  })),
   {
     id: '1',
     type: 'photo',
@@ -107,8 +118,8 @@ export default function MediaLibraryPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-semibold text-foreground">Media Library</h1>
-            <p className="text-sm text-muted-foreground">Internal campaign photos and videos</p>
+            <h1 className="text-xl font-bold text-foreground leading-tight tracking-tight">Media Library</h1>
+            <p className="text-sm text-muted-foreground leading-snug">Internal campaign photos and videos</p>
           </div>
           {canUpload && (
             <Button className="gap-2">
@@ -142,30 +153,35 @@ export default function MediaLibraryPage() {
                     <option key={type} value={type}>{type}</option>
                   ))}
                 </select>
+                <select 
+                  className="text-sm border border-border rounded-md px-3 py-2 bg-background"
+                  value={selectedWard}
+                  onChange={(e) => setSelectedWard(e.target.value)}
+                >
+                  {wards.map(ward => (
+                    <option key={ward} value={ward}>{ward === 'All' ? 'All Wards' : ward}</option>
+                  ))}
+                </select>
+                {canWrite && (
+                  <Button variant="primary" onClick={handleUpload}>
+                    <Upload className="mr-2 h-4 w-4" /> Upload Media
+                  </Button>
+                )}
               </div>
-              <select 
-                className="text-sm border border-border rounded-md px-3 py-2 bg-background"
-                value={selectedWard}
-                onChange={(e) => setSelectedWard(e.target.value)}
+            </div>
+            <div className="flex border border-border rounded-md overflow-hidden">
+              <button 
+                className={`p-2 ${viewMode === 'grid' ? 'bg-accent' : 'bg-background hover:bg-accent/50'}`}
+                onClick={() => setViewMode('grid')}
               >
-                {wards.map(ward => (
-                  <option key={ward} value={ward}>{ward === 'All' ? 'All Wards' : ward}</option>
-                ))}
-              </select>
-              <div className="flex border border-border rounded-md overflow-hidden">
-                <button 
-                  className={`p-2 ${viewMode === 'grid' ? 'bg-accent' : 'bg-background hover:bg-accent/50'}`}
-                  onClick={() => setViewMode('grid')}
-                >
-                  <Grid className="h-4 w-4" />
-                </button>
-                <button 
-                  className={`p-2 ${viewMode === 'list' ? 'bg-accent' : 'bg-background hover:bg-accent/50'}`}
-                  onClick={() => setViewMode('list')}
-                >
-                  <List className="h-4 w-4" />
-                </button>
-              </div>
+                <Grid className="h-4 w-4" />
+              </button>
+              <button 
+                className={`p-2 ${viewMode === 'list' ? 'bg-accent' : 'bg-background hover:bg-accent/50'}`}
+                onClick={() => setViewMode('list')}
+              >
+                <List className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </Card>
@@ -208,7 +224,7 @@ export default function MediaLibraryPage() {
                       )}
                     </div>
                     <div className="p-3">
-                      <h3 className="font-medium text-sm text-foreground truncate">{item.title}</h3>
+                      <h3 className="font-semibold text-sm text-foreground truncate leading-tight">{item.title}</h3>
                       <div className="flex items-center gap-2 mt-1">
                         <Badge variant="outline" className="text-xs">{item.eventType}</Badge>
                         <span className="text-xs text-muted-foreground">{item.ward}</span>
@@ -232,7 +248,7 @@ export default function MediaLibraryPage() {
                     />
                     <div className="flex-1">
                       <h3 className="font-medium text-foreground">{item.title}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-1">{item.description}</p>
+                      <p className="text-sm text-muted-foreground line-clamp-1 leading-snug">{item.description}</p>
                       <div className="flex items-center gap-3 mt-1">
                         <span className="text-xs text-muted-foreground flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
@@ -267,8 +283,8 @@ export default function MediaLibraryPage() {
                     />
                   </div>
                   <div className="p-3">
-                    <h3 className="font-medium text-sm text-foreground truncate">{item.title}</h3>
-                    <p className="text-xs text-muted-foreground mt-1">{item.ward}</p>
+                    <h3 className="font-semibold text-sm text-foreground truncate leading-tight">{item.title}</h3>
+                    <p className="text-xs text-muted-foreground mt-1 leading-snug">{item.ward}</p>
                   </div>
                 </Card>
               ))}
@@ -307,8 +323,8 @@ export default function MediaLibraryPage() {
               <div className="p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-lg font-semibold text-foreground">{selectedMedia.title}</h2>
-                    <p className="text-muted-foreground mt-1">{selectedMedia.description}</p>
+                    <h2 className="text-lg font-bold text-foreground leading-tight tracking-tight">{selectedMedia.title}</h2>
+                    <p className="text-muted-foreground mt-1 leading-snug">{selectedMedia.description}</p>
                   </div>
                   <Button variant="outline" size="icon">
                     <Download className="h-4 w-4" />

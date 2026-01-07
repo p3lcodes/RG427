@@ -53,18 +53,18 @@ export default function Login() {
             className="w-20 h-20"
           />
         </div>
-        <h1 className="text-2xl font-bold text-foreground">Dido Raso</h1>
-        <p className="text-muted-foreground text-sm mt-1">Campaign Operations</p>
+        <h1 className="text-xl font-bold text-foreground leading-tight tracking-tight">Dido Raso</h1>
+        <p className="text-muted-foreground text-sm mt-1 leading-snug">Campaign Operations</p>
       </div>
 
       {/* Login form */}
       <div className="w-full max-w-sm glass-card rounded-2xl p-6 animate-slide-up relative z-10">
-        <h2 className="text-lg font-bold text-foreground mb-6">Sign in to continue</h2>
+        <h2 className="text-lg font-bold text-foreground mb-6 leading-tight tracking-tight">Sign in to continue</h2>
         
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Role selection */}
           <div className="space-y-2.5">
-            <Label className="text-sm font-semibold">Select your role</Label>
+            <Label className="text-sm font-semibold leading-tight">Select your role</Label>
             <div className="grid grid-cols-2 gap-2.5">
               {roles.map((role) => (
                 <button
@@ -84,12 +84,12 @@ export default function Login() {
                     </div>
                   )}
                   <p className={cn(
-                    "font-semibold text-sm",
+                    "font-semibold text-sm leading-tight",
                     selectedRole === role.value ? "text-primary" : "text-foreground"
                   )}>
                     {role.label}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{role.description}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1 leading-snug">{role.description}</p>
                 </button>
               ))}
             </div>
@@ -119,7 +119,7 @@ export default function Login() {
 
           {error && (
             <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20">
-              <p className="text-sm text-destructive font-medium">{error}</p>
+              <p className="text-sm text-destructive font-medium leading-tight">{error}</p>
             </div>
           )}
 
@@ -140,7 +140,7 @@ export default function Login() {
           </Button>
         </form>
 
-        <p className="text-xs text-muted-foreground text-center mt-5 py-2 px-3 bg-muted/50 rounded-lg">
+        <p className="text-xs text-muted-foreground text-center mt-5 py-2 px-3 bg-muted/50 rounded-lg leading-snug">
           Demo: Select any role and click sign in
         </p>
       </div>

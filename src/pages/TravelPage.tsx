@@ -43,7 +43,7 @@ export default function TravelPage() {
       <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <p className="text-muted-foreground">Manage travel logistics for campaign events</p>
+          <p className="text-muted-foreground leading-snug">Manage travel logistics for campaign events</p>
           
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
@@ -118,8 +118,8 @@ export default function TravelPage() {
                         <Car className="h-6 w-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-lg text-foreground">{schedule.destination}</h3>
-                        <p className="text-sm text-muted-foreground">{schedule.distance}</p>
+                        <h3 className="text-lg font-bold text-foreground leading-tight tracking-tight">{schedule.destination}</h3>
+                        <p className="text-sm text-muted-foreground leading-snug">{schedule.distance}</p>
                       </div>
                     </div>
                     {schedule.overnight && (
@@ -135,14 +135,14 @@ export default function TravelPage() {
                       <Clock className="h-4 w-4 text-muted-foreground" />
                       <div>
                         <p className="text-muted-foreground">Departure</p>
-                        <p className="font-medium text-foreground">{departure.date} at {departure.time}</p>
+                        <p className="font-semibold text-foreground leading-tight">{departure.date} at {departure.time}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 text-sm">
                       <MapPin className="h-4 w-4 text-muted-foreground" />
                       <div>
                         <p className="text-muted-foreground">Arrival</p>
-                        <p className="font-medium text-foreground">{arrival.date} at {arrival.time}</p>
+                        <p className="font-semibold text-foreground leading-tight">{arrival.date} at {arrival.time}</p>
                       </div>
                     </div>
                     {schedule.driver && (
@@ -150,7 +150,7 @@ export default function TravelPage() {
                         <User className="h-4 w-4 text-muted-foreground" />
                         <div>
                           <p className="text-muted-foreground">Driver</p>
-                          <p className="font-medium text-foreground">{schedule.driver}</p>
+                          <p className="font-semibold text-foreground leading-tight">{schedule.driver}</p>
                         </div>
                       </div>
                     )}
@@ -159,7 +159,7 @@ export default function TravelPage() {
                         <Car className="h-4 w-4 text-muted-foreground" />
                         <div>
                           <p className="text-muted-foreground">Vehicle</p>
-                          <p className="font-medium text-foreground">{schedule.vehicle}</p>
+                          <p className="font-semibold text-foreground leading-tight">{schedule.vehicle}</p>
                         </div>
                       </div>
                     )}
@@ -170,7 +170,7 @@ export default function TravelPage() {
           ) : (
             <div className="bg-card rounded-lg border border-border p-8 text-center">
               <Car className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-              <p className="text-muted-foreground">No travel schedules yet</p>
+              <p className="text-muted-foreground leading-snug">No travel schedules yet</p>
             </div>
           )}
         </div>

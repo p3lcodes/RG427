@@ -62,11 +62,11 @@ export default function NotesPage() {
             </DialogTrigger>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
-                <DialogTitle>Add Quick Note</DialogTitle>
+                <DialogTitle className="text-lg font-bold leading-tight tracking-tight">Add Quick Note</DialogTitle>
               </DialogHeader>
               <form onSubmit={handleAddNote} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="content">Note</Label>
+                  <Label htmlFor="content" className="text-sm font-semibold leading-tight">Note</Label>
                   <Textarea 
                     id="content" 
                     name="content" 
@@ -76,7 +76,7 @@ export default function NotesPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="ward">Ward (optional)</Label>
+                  <Label htmlFor="ward" className="text-sm font-semibold leading-tight">Ward (optional)</Label>
                   <Select name="ward">
                     <SelectTrigger>
                       <SelectValue placeholder="Select ward" />
@@ -131,13 +131,13 @@ export default function NotesPage() {
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-foreground leading-relaxed">{note.content}</p>
+                <p className="text-sm text-foreground leading-snug">{note.content}</p>
               </div>
             ))
           ) : (
             <div className="col-span-full bg-card rounded-lg border border-border p-8 text-center">
               <FileText className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-              <p className="text-muted-foreground">No notes found</p>
+              <p className="text-muted-foreground leading-snug">No notes found</p>
             </div>
           )}
         </div>

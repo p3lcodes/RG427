@@ -13,6 +13,10 @@ import candidatePortrait from '@/assets/candidate-portrait.png';
 
 export default function SettingsPage() {
   const { user, logout } = useAuth();
+  const isCandidate = user?.role === 'candidate';
+  const isSecretary = user?.role === 'secretary';
+  const isAdmin = user?.role === 'admin';
+  const canWrite = isCandidate || isSecretary || isAdmin;
   const { notificationsEnabled, setNotificationsEnabled, reminderMinutes, setReminderMinutes } = useNotificationSettings();
   const { isSupported, requestPermission, permission } = useNotifications();
 
@@ -38,16 +42,16 @@ export default function SettingsPage() {
     return names[role] || role;
   };
 
-  const isCandidate = user?.role === 'candidate';
+  // Removed duplicate declaration
 
   return (
     <AppLayout>
-      <div className="max-w-2xl space-y-6 animate-fade-in">
+      <div className="max-w-2xl space-y-6 animate-fade-in px-2 sm:px-4 md:px-8 lg:px-16">
         {/* Profile section */}
         <section className="bg-card rounded-lg border border-border p-5 shadow-card">
           <div className="flex items-center gap-2 mb-4">
             <User className="h-5 w-5 text-primary" />
-            <h2 className="font-semibold text-foreground">Profile</h2>
+            <h2 className="text-lg font-bold text-foreground leading-tight tracking-tight">Profile</h2>
           </div>
           
           <div className="flex items-center gap-4">
@@ -65,7 +69,7 @@ export default function SettingsPage() {
               </div>
             )}
             <div>
-              <h3 className="text-lg font-medium text-foreground">{user?.name}</h3>
+              <h3 className="text-lg font-bold text-foreground leading-tight tracking-tight">{user?.name}</h3>
               <p className="text-muted-foreground">{user?.email}</p>
               <span className="inline-block mt-1 px-2 py-0.5 bg-accent text-accent-foreground text-xs font-medium rounded">
                 {user && getRoleName(user.role)}
@@ -78,7 +82,7 @@ export default function SettingsPage() {
         <section className="bg-card rounded-lg border border-border p-5 shadow-card">
           <div className="flex items-center gap-2 mb-4">
             <Bell className="h-5 w-5 text-primary" />
-            <h2 className="font-semibold text-foreground">Notifications</h2>
+            <h2 className="text-lg font-bold text-foreground leading-tight tracking-tight">Notifications</h2>
           </div>
           
           {!isSupported && (
@@ -98,7 +102,7 @@ export default function SettingsPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <Label className="font-medium">Push notifications</Label>
+                <Label className="font-semibold leading-tight">Push notifications</Label>
                 <p className="text-sm text-muted-foreground">Enable event reminders and task alerts</p>
               </div>
               <Switch 
@@ -113,7 +117,7 @@ export default function SettingsPage() {
                 <Separator />
                 <div className="flex items-center justify-between">
                   <div>
-                    <Label className="font-medium">Reminder timing</Label>
+                    <Label className="font-semibold leading-tight">Reminder timing</Label>
                     <p className="text-sm text-muted-foreground">How early to remind before events</p>
                   </div>
                   <Select 
@@ -137,7 +141,7 @@ export default function SettingsPage() {
             <Separator />
             <div className="flex items-center justify-between">
               <div>
-                <Label className="font-medium">Ward alerts</Label>
+                <Label className="font-semibold leading-tight">Ward alerts</Label>
                 <p className="text-sm text-muted-foreground">Get notified about ward coverage gaps</p>
               </div>
               <Switch />
@@ -149,13 +153,13 @@ export default function SettingsPage() {
         <section className="bg-card rounded-lg border border-border p-5 shadow-card">
           <div className="flex items-center gap-2 mb-4">
             <Shield className="h-5 w-5 text-primary" />
-            <h2 className="font-semibold text-foreground">Data & Privacy</h2>
+            <h2 className="text-lg font-bold text-foreground leading-tight tracking-tight">Data & Privacy</h2>
           </div>
           
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <Label className="font-medium">Offline mode</Label>
+                <Label className="font-semibold leading-tight">Offline mode</Label>
                 <p className="text-sm text-muted-foreground">Store data locally for offline access</p>
               </div>
               <Switch defaultChecked />
@@ -163,7 +167,7 @@ export default function SettingsPage() {
             <Separator />
             <div className="flex items-center justify-between">
               <div>
-                <Label className="font-medium">Auto-sync</Label>
+                <Label className="font-semibold leading-tight">Auto-sync</Label>
                 <p className="text-sm text-muted-foreground">Automatically sync when internet is available</p>
               </div>
               <Switch defaultChecked />
@@ -175,16 +179,16 @@ export default function SettingsPage() {
         <section className="bg-card rounded-lg border border-border p-5 shadow-card">
           <div className="flex items-center gap-2 mb-4">
             <Palette className="h-5 w-5 text-primary" />
-            <h2 className="font-semibold text-foreground">Appearance</h2>
+            <h2 className="text-lg font-bold text-foreground leading-tight tracking-tight">Appearance</h2>
           </div>
           
           <div className="flex items-center gap-3">
             <div className="flex-1 p-4 rounded-lg border-2 border-primary bg-background cursor-pointer">
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 rounded-full bg-primary" />
-                <span className="text-sm font-medium text-foreground">Campaign Theme</span>
+                <span className="text-sm font-semibold text-foreground leading-tight">Campaign Theme</span>
               </div>
-              <p className="text-xs text-muted-foreground mt-1">Navy & Gold</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-snug">Navy & Gold</p>
             </div>
           </div>
         </section>
@@ -199,6 +203,12 @@ export default function SettingsPage() {
           Sign out
         </Button>
       </div>
+        {/* Example: Hide notification settings if not canWrite */}
+        {canWrite && (
+          <section className="bg-card rounded-lg border border-border p-5 shadow-card mt-6">
+            {/* Notification settings and other controls go here */}
+          </section>
+        )}
     </AppLayout>
   );
 }
