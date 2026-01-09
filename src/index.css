@@ -1,3 +1,6 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 /* Typography improvements */
 h1, .h1 {
   font-size: 2rem;
@@ -38,9 +41,9 @@ button:focus, .btn:focus {
 /* Card hover effect */
 .glass-card:hover, .bg-card:hover {
   box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08), 0 2px 8px 0 rgba(0,0,0,0.06);
+
   border-color: #c7d2fe;
 }
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
