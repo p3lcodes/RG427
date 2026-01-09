@@ -45,7 +45,7 @@ export default function Dashboard() {
         {user && (
           <section
             className="glass-card rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3 animate-fade-in backdrop-blur-md bg-white/30 border border-white/20 shadow-md"
-            style={{ maxWidth: 420 }}
+            style={{ maxWidth: 480 }}
           >
             <div className="relative flex-shrink-0">
               <img
@@ -57,7 +57,7 @@ export default function Dashboard() {
                 <Sparkles className="w-3 h-3 text-white" />
               </div>
             </div>
-            <div className="flex flex-col justify-center min-w-0">
+            <div className="flex flex-col justify-center min-w-0 flex-1">
               <span className="text-xs text-muted-foreground font-medium truncate">
                 {getGreeting()} {user.name}
                 {user.role && (
@@ -67,6 +67,15 @@ export default function Dashboard() {
               <span className="text-xs text-muted-foreground truncate">
                 {user.email}
               </span>
+              <span className="text-sm text-foreground mt-2">Welcome back! Here are some quick actions to get started:</span>
+              <div className="flex gap-2 mt-2">
+                <Button size="sm" variant="secondary" onClick={() => navigate('/tasks')}>
+                  View Tasks
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => navigate('/calendar')}>
+                  Create Event
+                </Button>
+              </div>
             </div>
           </section>
         )}
