@@ -48,11 +48,19 @@ export default function Dashboard() {
             style={{ maxWidth: 480 }}
           >
             <div className="relative flex-shrink-0">
-              <img
-                src={user.avatar || startupBg}
-                alt={user.name + " avatar"}
-                className="w-12 h-12 rounded-xl object-cover border border-primary/20 shadow"
-              />
+              {user.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt={user.name + " avatar"}
+                  className="w-12 h-12 rounded-xl object-cover border border-primary/20 shadow"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center border border-primary/20 shadow">
+                  <span className="text-white font-bold text-lg">
+                    {user.name.split(' ').map(n => n[0]).join('')}
+                  </span>
+                </div>
+              )}
               <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-high flex items-center justify-center shadow">
                 <Sparkles className="w-3 h-3 text-white" />
               </div>
