@@ -41,16 +41,16 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <div className="space-y-6 px-2 sm:px-4 md:px-8 lg:px-16">
-        {/* Candidate Welcome Section */}
-        {isCandidate && (
+        {/* Dynamic Welcome Section */}
+        {user && (
           <section
             className="glass-card rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3 animate-fade-in backdrop-blur-md bg-white/30 border border-white/20 shadow-md"
             style={{ maxWidth: 420 }}
           >
             <div className="relative flex-shrink-0">
               <img
-                src={startupBg}
-                alt="Dido Raso Logo"
+                src={user.avatar || startupBg}
+                alt={user.name + " avatar"}
                 className="w-12 h-12 rounded-xl object-cover border border-primary/20 shadow"
               />
               <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-high flex items-center justify-center shadow">
@@ -59,10 +59,13 @@ export default function Dashboard() {
             </div>
             <div className="flex flex-col justify-center min-w-0">
               <span className="text-xs text-muted-foreground font-medium truncate">
-                {getGreeting()} Hon. Dido Ali Raso
+                {getGreeting()} {user.name}
+                {user.role && (
+                  <span className="ml-1 text-accent font-semibold">({user.role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())})</span>
+                )}
               </span>
               <span className="text-xs text-muted-foreground truncate">
-                Member of Parliament, Saku Constituency
+                {user.email}
               </span>
             </div>
           </section>
