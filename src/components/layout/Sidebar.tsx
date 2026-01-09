@@ -87,8 +87,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       
       {/* Sidebar */}
       <aside className={cn(
-        "fixed inset-y-0 left-0 z-50 w-72 transform transition-transform duration-300 ease-out",
-        "lg:translate-x-0 lg:left-4 lg:top-4 lg:bottom-4 lg:rounded-2xl",
+        "fixed inset-y-0 left-0 z-50 w-64 sm:w-60 max-w-[85vw] transform transition-transform duration-300 ease-out",
+        "lg:w-72 lg:translate-x-0 lg:left-4 lg:top-4 lg:bottom-4 lg:rounded-2xl",
         "bg-sidebar lg:floating-shadow-lg",
         isOpen ? "translate-x-0" : "-translate-x-full"
       )}>
