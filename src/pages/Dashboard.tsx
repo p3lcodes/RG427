@@ -44,44 +44,42 @@ export default function Dashboard() {
         {/* Dynamic Welcome Section */}
         {user && (
           <section
-            className="glass-card rounded-xl p-3 flex flex-col sm:flex-row items-center gap-3 animate-fade-in backdrop-blur-md bg-white/30 border border-white/20 shadow-md"
-            style={{ maxWidth: 480 }}
+            className="rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5 animate-fade-in bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/10 shadow-lg mb-4"
+            style={{ maxWidth: 500 }}
           >
             <div className="relative flex-shrink-0">
               {user.avatar ? (
                 <img
                   src={user.avatar}
-                  alt={user.name + " avatar"}
-                  className="w-12 h-12 rounded-xl object-cover border border-primary/20 shadow"
+                  alt={user.name + ' avatar'}
+                  className="w-16 h-16 rounded-full object-cover border-2 border-primary/30 shadow"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center border border-primary/20 shadow">
-                  <span className="text-white font-bold text-lg">
+                <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center border-2 border-primary/30 shadow">
+                  <span className="text-white font-bold text-2xl">
                     {user.name.split(' ').map(n => n[0]).join('')}
                   </span>
                 </div>
               )}
-              <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-status-high flex items-center justify-center shadow">
-                <Sparkles className="w-3 h-3 text-white" />
-              </div>
             </div>
             <div className="flex flex-col justify-center min-w-0 flex-1">
-              <span className="text-xs text-muted-foreground font-medium truncate">
-                {getGreeting()} {user.name}
+              <span className="text-lg font-semibold text-foreground truncate">
+                Welcome back, {user.name}!
                 {user.role && (
-                  <span className="ml-1 text-accent font-semibold">({user.role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())})</span>
+                  <span className="ml-2 px-2 py-0.5 bg-accent text-accent-foreground text-xs font-medium rounded-full align-middle">
+                    {user.role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  </span>
                 )}
               </span>
-              <span className="text-xs text-muted-foreground truncate">
+              <span className="text-xs text-muted-foreground truncate mt-1">
                 {user.email}
               </span>
-              <span className="text-sm text-foreground mt-2">Welcome back! Here are some quick actions to get started:</span>
-              <div className="flex gap-2 mt-2">
+              <div className="flex gap-2 mt-3">
                 <Button size="sm" variant="secondary" onClick={() => navigate('/tasks')}>
-                  View Tasks
+                  <CheckSquare className="w-4 h-4 mr-1" /> View Tasks
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => navigate('/calendar')}>
-                  Create Event
+                  <Calendar className="w-4 h-4 mr-1" /> Create Event
                 </Button>
               </div>
             </div>
